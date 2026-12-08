@@ -1,0 +1,43 @@
+:5055/api/me:1  Failed to load resource: the server responded with a status of 403 (Forbidden)
+:5055/api/login:1  Failed to load resource: the server responded with a status of 401 (Unauthorized)
+ 200 '/api/me' '{"id":3,"login":"operator06","full_name":"Оператор смены","role":"User"}'
+:5055/api/orders/0/cost:1  Failed to load resource: the server responded with a status of 403 (Forbidden)
+ 403 '/api/orders/0/cost' '{"message":"Вход или полномочия администратора обязательны."}'
+:5055/api/users:1  Failed to load resource: the server responded with a status of 403 (Forbidden)
+ 403 '/api/users' '{"message":"Вход или полномочия администратора обязательны."}'
+:5055/api/orders/1/cost:1  Failed to load resource: the server responded with a status of 403 (Forbidden)
+ 403 '/api/orders/1/cost' '{"message":"Вход или полномочия администратора обязательны."}'
+ 200 '/api/me' '{"id":3,"login":"operator06","full_name":"Оператор смены","role":"User"}'
+ 200 '/api/orders/9/cost' '{"total":392.50}'
+:5055/api/users:1  Failed to load resource: the server responded with a status of 403 (Forbidden)
+ 403 '/api/users' '{"message":"Вход или полномочия администратора обязательны."}'
+:5055/api/orders/1/cost:1  Failed to load resource: the server responded with a status of 403 (Forbidden)
+ 403 '/api/orders/1/cost' '{"message":"Вход или полномочия администратора обязательны."}'
+async function checkZeroQuantity() {
+  async function countOrders() {
+    const response = await fetch('/api/orders');
+    if (!response.ok) throw new Error(`Список заказов: HTTP ${response.status}`);
+    return (await response.json()).length;
+  }
+
+  const before = await countOrders();
+  const response = await fetch('/api/orders', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ customer: '000000002', product: 1, quantity: 0 })
+  });
+  const message = await response.text();
+  const after = await countOrders();
+
+  console.log(`quantity=0 | HTTP ${response.status} | до=${before} | после=${after}`);
+  console.log(message);
+}
+
+await checkZeroQuantity();
+VM120:9  POST http://127.0.0.1:5055/api/orders 400 (Bad Request)
+checkZeroQuantity @ VM120:9
+await in checkZeroQuantity
+(anonymous) @ VM120:21
+VM120:17 quantity=0 | HTTP 400 | до=1 | после=1
+VM120:18 {"message":"Не удалось сохранить данные. Проверить связи, количество и запущенную БД."}
+undefined

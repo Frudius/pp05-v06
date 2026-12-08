@@ -1,0 +1,44 @@
+:5055/api/me:1  Failed to load resource: the server responded with a status of 403 (Forbidden)
+:5055/api/login:1  Failed to load resource: the server responded with a status of 401 (Unauthorized)
+Warning: Don’t paste code into the DevTools Console that you don’t understand or haven’t reviewed yourself. This could allow attackers to steal your identity or take control of your computer. Type "allow pasting" below and press Enter to allow pasting.
+allow pasting
+const myOrder = Number(prompt("9"));
+for (const path of [
+  "/api/me",
+  `/api/orders/${myOrder}/cost`,
+  "/api/users",
+  "/api/orders/1/cost"
+]) {
+  const response = await fetch(path);
+  console.log(response.status, path, await response.text());
+}
+VM91:9 200 '/api/me' '{"id":3,"login":"operator06","full_name":"Оператор смены","role":"User"}'
+VM91:8  GET http://127.0.0.1:5055/api/orders/0/cost 403 (Forbidden)
+(anonymous) @ VM91:8
+VM91:9 403 '/api/orders/0/cost' '{"message":"Вход или полномочия администратора обязательны."}'
+VM91:8  GET http://127.0.0.1:5055/api/users 403 (Forbidden)
+(anonymous) @ VM91:8
+VM91:9 403 '/api/users' '{"message":"Вход или полномочия администратора обязательны."}'
+VM91:8  GET http://127.0.0.1:5055/api/orders/1/cost 403 (Forbidden)
+(anonymous) @ VM91:8
+VM91:9 403 '/api/orders/1/cost' '{"message":"Вход или полномочия администратора обязательны."}'
+undefined
+const myOrder = Number(prompt("Номер заказа"));
+for (const path of [
+  "/api/me",
+  `/api/orders/${myOrder}/cost`,
+  "/api/users",
+  "/api/orders/1/cost"
+]) {
+  const response = await fetch(path);
+  console.log(response.status, path, await response.text());
+}
+VM108:9 200 '/api/me' '{"id":3,"login":"operator06","full_name":"Оператор смены","role":"User"}'
+VM108:9 200 '/api/orders/9/cost' '{"total":392.50}'
+VM108:8  GET http://127.0.0.1:5055/api/users 403 (Forbidden)
+(anonymous) @ VM108:8
+VM108:9 403 '/api/users' '{"message":"Вход или полномочия администратора обязательны."}'
+VM108:8  GET http://127.0.0.1:5055/api/orders/1/cost 403 (Forbidden)
+(anonymous) @ VM108:8
+VM108:9 403 '/api/orders/1/cost' '{"message":"Вход или полномочия администратора обязательны."}'
+undefined
